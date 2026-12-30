@@ -1,0 +1,53 @@
+{
+  "_comment": "Model families and tiers. This file is the single source of truth (read by init_task.py and task_state.py); keep the tables in role-matrix.md in sync. high1/high2 = High-1/High-2 tiers (high2 lets the design reviewer use a different model than the designer); 'high' is a legacy alias of high1. Model names are preferences: use the closest model the runtime actually offers and record the real one with `task_state.py tokens --model`.",
+  "default_family": "gemini",
+  "fallback_model": "gpt-6.2 sol",
+  "fallback_policy": {
+    "_comment": "A model that times out consecutively is replaced by fallback_model for the rest of the task; see 'Model timeout fallback' in role-matrix.md.",
+    "retry_before_switch": 1,
+    "consecutive_timeouts_to_switch": 2,
+    "probe_original_each_phase": true
+  },
+  "tier_labels": {
+    "high1": "High-1",
+    "high2": "High-2",
+    "high": "High-1 (alias)",
+    "medium": "Medium",
+    "low": "Low"
+  },
+  "families": {
+    "claude": {
+      "label": "Claude Code family",
+      "tiers": {
+        "high1": "claude opus 5.5 high",
+        "high2": "gemini 4 carbon high",
+        "high": "claude opus 5.5 high",
+        "medium": "claude sonnet 5.5 high",
+        "low": "claude haiku 5.5 high"
+      }
+    },
+    "gemini": {
+      "label": "Gemini family",
+      "tiers": {
+        "high1": "gemini 4 carbon medium",
+        "high2": "gemini 4 carbon medium",
+        "high": "gemini 4 carbon medium",
+        "medium": "gemini 4 neon medium",
+        "low": "gemini 4 hydrogen medium"
+      }
+    }
+  },
+  "role_tiers": {
+    "openvino-gpu-plugin-orchestrator": "high1",
+    "gpu-plugin-materials-researcher": "low",
+    "gpu-plugin-industry-analyst": "medium",
+    "openvino-gpu-code-analyst": "medium",
+    "gpu-plugin-remote-env-preparer": "medium",
+    "gpu-plugin-design-planner": "high1",
+    "gpu-plugin-design-reviewer": "high2",
+    "gpu-plugin-implementer": "high1",
+    "gpu-plugin-performance-optimizer": "high1",
+    "gpu-plugin-pipeline-tester": "medium",
+    "gpu-plugin-code-verifier": "medium"
+  }
+}

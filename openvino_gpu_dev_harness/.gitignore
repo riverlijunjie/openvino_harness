@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+# Task workspaces created by init_task.py must not be committed with the harness.
+workspace/
+# Harness skill library: kept out of git because parts of it originate from internal repositories.
+/openvino-gpu-dev-harness/references/skills/

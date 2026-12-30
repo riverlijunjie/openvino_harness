@@ -1,0 +1,33 @@
+Use the harness at <harness-install-path> (skill: openvino-gpu-dev-harness, agent: openvino-gpu-plugin-orchestrator)
+to <research / implement / optimize> <feature or problem> in the OpenVINO GPU plugin.
+
+Notes:
+1. Do not ask me to choose; follow the recommended option everywhere.
+2. Model family: <claude | gemini>   (default: gemini)
+3. Optional token budget: <n> tokens  (optional: pause and wait for confirmation when it is exceeded)
+
+Hints:
+1. <background: what already exists, what the feature builds on>
+2. <scope: e.g. decode only, specific data path, kernel language (OpenCL/CM), what must not be reused>
+3. <paper/spec link if any, e.g. https://arxiv.org/abs/xxxx.xxxxx>
+4. <what the final report must contain, e.g. timeline diagrams, specific tables>
+
+Local work root: <persistent directory for task workspaces, outside the OpenVINO source tree>
+
+Remote machine (builds and all validation run here):
+   ssh alias: <ssh-config Host alias; use key-based auth - never put passwords or tokens in this file>
+   remote workspace: <remote directory for checkouts and builds>
+   openvino checkout: <remote path, or "clone">
+   openvino.genai checkout: <remote path, or "clone">
+   build command: <e.g. cd <openvino> && source build.sh>
+   GPU: <model>, <Xe cores>, <clock MHz>; peak f16 = <Xe cores> * 2048 * <clock MHz> / 1e6 = <TOPS>; memory bandwidth <GB/s>
+   tools: <paths of unitrace / VTune / cliloader, extra env such as CM_FE_DIR>
+
+Model:
+   local:  <path or "none">
+   remote: <path of the OpenVINO IR on the remote machine>
+
+Acceptance criteria (optional; defaults: correct, no regressions, measured same-input A/B):
+   <functional / accuracy / performance targets>
+
+Output (optional): <e.g. remote branch name for the commit; the harness never pushes or opens a PR>

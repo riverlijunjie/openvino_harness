@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>OpenVINO GPU Plugin Task Dashboard</title>
+  <link rel="stylesheet" href="/dashboard.css">
+</head>
+<body>
+  <header class="topbar">
+    <div>
+      <h1 id="task-name">OpenVINO GPU Plugin Task</h1>
+      <div class="subtitle" id="task-meta"></div>
+    </div>
+    <div class="topbar-right">
+      <span class="badge" id="overall-status">—</span>
+      <span class="conn" id="conn">Connecting…</span>
+      <span class="muted" id="updated-at"></span>
+    </div>
+  </header>
+
+  <main>
+    <section class="card span-2">
+      <h2>Overall progress</h2>
+      <div class="progress-row">
+        <div class="progress"><div class="progress-fill" id="progress-fill"></div></div>
+        <span class="progress-text" id="progress-text">0%</span>
+      </div>
+      <div class="stats" id="progress-stats"></div>
+      <ol class="gates" id="gates"></ol>
+    </section>
+
+    <section class="card">
+      <h2>Final result</h2>
+      <div id="final"></div>
+      <h3>Task info</h3>
+      <dl class="kv" id="task-info"></dl>
+    </section>
+
+    <section class="card span-3">
+      <h2>Agents</h2>
+      <div class="phases" id="agents"></div>
+    </section>
+
+    <section class="card span-3">
+      <div class="section-head">
+        <h2>Token usage</h2>
+        <span class="legend"><span class="dot measured"></span>reported by runtime <span class="dot estimated"></span>estimated</span>
+      </div>
+      <div class="stats" id="token-stats"></div>
+      <div id="token-budget"></div>
+      <div class="token-grid">
+        <div id="token-agents"></div>
+        <div>
+          <div id="token-models"></div>
+          <div id="token-chart"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card span-3">
+      <div class="section-head">
+        <h2>Improvement over baseline by stage</h2>
+        <span class="legend">Measured values only; green = better than baseline, red = worse, gray = baseline</span>
+      </div>
+      <div id="compare"></div>
+    </section>
+
+    <section class="card span-3">
+      <div class="section-head">
+        <h2>Top-10 kernels (prefill / decode #30; kernels above 10% share need a headroom verdict)</h2>
+        <label class="muted">Run label
+          <select id="kernel-label"></select>
+        </label>
+      </div>
+      <div class="kernel-grid" id="kernels"></div>
+    </section>
+
+    <section class="card span-3">
+      <h2>Event log</h2>
+      <ul class="events" id="events"></ul>
+    </section>
+
+    <section class="card span-3">
+      <h2>Final reports</h2>
+      <div id="reports"></div>
+    </section>
+  </main>
+
+  <script src="/dashboard.js"></script>
+</body>
+</html>
